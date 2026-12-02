@@ -32,10 +32,10 @@
                                     <i class="bi bi-gear"></i> Panel Admin
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="#">Categorías</a></li>
-                                    <li><a class="dropdown-item" href="#">Productos e Inventario</a></li>
-                                    <li><a class="dropdown-item" href="#">Pedidos</a></li>
-                                    <li><a class="dropdown-item" href="#">Clientes</a></li>
+                                      <li><a class="dropdown-item" href="{{ route('admin.categorias.index') }}">Categorías</a></li>
+                                     <li><a class="dropdown-item" href="{{ route('admin.productos.index') }}">Productos e Inventario</a></li>
+                                      <li><a class="dropdown-item" href="{{ route('admin.pedidos.index') }}">Pedidos</a></li>
+                                     <li><a class="dropdown-item" href="{{ route('admin.clientes.index') }}">Clientes</a></li>
                                 </ul>
                             </li>
                         @else
