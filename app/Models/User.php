@@ -14,6 +14,21 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
+    use HasFactory, Notifiable;
+
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'rol',
+        'telefono',
+        'direccion',
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
@@ -29,4 +44,23 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Relación 1:1 -> Un usuario tiene un carrito
+    public function carrito()
+    {
+        return $this->hasOne(Carrito::class, 'usuario_id');
+    }
+
+    // Relación 1:N -> Un usuario puede hacer muchos pedidos
+    public function pedidos()
+    {
+        return $this->hasMany(Pedido::class, 'usuario_id');
+    }
+
+    // Método auxiliar para verificar si es administrador
+    public function esAdmin(): bool
+    {
+        return $this->rol === 'admin';
+    }
 }
+

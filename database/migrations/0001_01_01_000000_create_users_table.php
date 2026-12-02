@@ -12,13 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->rememberToken();
-            $table->timestamps();
+    $table->id();
+    $table->string('name', 100);
+    $table->string('email', 150)->unique();
+    $table->timestamp('email_verified_at')->nullable();
+    $table->string('password');
+    $table->string('rol', 50)->default('cliente'); // 'cliente' o 'admin'
+    $table->string('telefono', 20)->nullable();
+    $table->text('direccion')->nullable();
+    $table->rememberToken();
+    $table->timestamps();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
