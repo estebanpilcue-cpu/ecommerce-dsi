@@ -40,10 +40,10 @@
                             </li>
                         @else
                             <li class="nav-item">
-                                <a class="nav-link" href="#"><i class="bi bi-cart3"></i> Mi Carrito</a>
+                                <a class="nav-link" href="{{ route('carrito.index') }}"><i class="bi bi-cart3"></i> Mi Carrito</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#"><i class="bi bi-bag-check"></i> Mis Pedidos</a>
+                                <a class="nav-link" href="{{ route('pedidos.index') }}"><i class="bi bi-bag-check"></i> Mis Pedidos</a>
                             </li>
                         @endif
                     @endauth
